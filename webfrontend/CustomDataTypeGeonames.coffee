@@ -412,8 +412,7 @@ class CustomDataTypeGeonames extends CustomDataTypeWithCommonsAsPlugin
                     geonamesID = cdata.conceptURI
                     geonamesID = geonamesID.replace('http://www.geonames.org/', '')
                     # build url for geonames-api
-                    encodedURL = encodeURIComponent('http://api.geonames.org/getJSON?formatted=true&geonameId=' + geonamesID + '&username=' + geonamesUsername + '&style=full')
-                    dataEntry_xhr = new (CUI.XHR)(url: 'https://jsontojsonp.gbv.de/?url=' + encodedURL)
+                    dataEntry_xhr = new (CUI.XHR)(url: 'https://secure.geonames.org/getJSON?formatted=true&geonameId=' + geonamesID + '&username=' + geonamesUsername + '&style=full')
                     dataEntry_xhr.start().done((data, status, statusText) ->
 
                       cdata.conceptName = GeonamesUtil.getConceptNameFromObject data
