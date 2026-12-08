@@ -111,7 +111,7 @@ main = (payload) => {
                 geonamesID = geonamesID.replace('https://geonames.org/', '');
                 geonamesID = geonamesID.replace('/', '');
 
-                let dataRequestUrl = 'http://secure.geonames.org/getJSON?formatted=true&geonameId=' + geonamesID + '&username=' + geonames_username + '&style=full'
+                let dataRequestUrl = 'https://secure.geonames.org/getJSON?formatted=true&geonameId=' + geonamesID + '&username=' + geonames_username + '&style=full'
                 let dataRequest = fetch(dataRequestUrl);
                 requests.push({
                     url: dataRequestUrl,
