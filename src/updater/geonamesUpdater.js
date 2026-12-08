@@ -111,7 +111,7 @@ main = (payload) => {
                 geonamesID = geonamesID.replace('https://geonames.org/', '');
                 geonamesID = geonamesID.replace('/', '');
 
-                let dataRequestUrl = 'http://api.geonames.org/getJSON?formatted=true&geonameId=' + geonamesID + '&username=' + geonames_username + '&style=full'
+                let dataRequestUrl = 'http://secure.geonames.org/getJSON?formatted=true&geonameId=' + geonamesID + '&username=' + geonames_username + '&style=full'
                 let dataRequest = fetch(dataRequestUrl);
                 requests.push({
                     url: dataRequestUrl,
@@ -319,8 +319,8 @@ outputErr = (err2) => {
             ////////////////////////////////////////////////////////////////////////////
             // availabilityCheck for iconclass-api
             ////////////////////////////////////////////////////////////////////////////
-            let testURL = 'http://api.geonames.org/getJSON?formatted=true&geonameId=2921044&username=' + geonames_username + '&style=full';
-            http.get(testURL, res => {
+            let testURL = 'https://secure.geonames.org/getJSON?formatted=true&geonameId=2921044&username=' + geonames_username + '&style=full';
+            https.get(testURL, res => {
                 let testData = [];
                 res.on('data', chunk => {
                     testData.push(chunk);
